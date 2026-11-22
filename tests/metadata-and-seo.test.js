@@ -15,6 +15,7 @@ import healthHandler from "../api/health.js";
 import mcpHandler from "../api/mcp.js";
 import { TOOLS } from "../api/_lib/mcp/tools.js";
 import { RESOURCES } from "../api/_lib/mcp/resources.js";
+import { MAX_BATCH_SIZE } from "../api/_lib/mcp/constants.js";
 import { escapeCSSString } from "../api/_lib/pages/font-page.js";
 import { safeDecodePathSegment } from "../src/lib/routes.js";
 import { downloadNameFor, fontSizeLabel, fontTypeLabel, slugFor } from "../src/lib/fonts.js";
@@ -652,6 +653,16 @@ test("MCP is documented and routed: every tool, resource, and the /mcp alias", a
     assert.equal(config.rewrites[rewriteIndex].destination, "/api/mcp");
     const catchAll = config.rewrites.findIndex(rule => rule.source === "/(.*)");
     assert.ok(rewriteIndex < catchAll, "/mcp must be rewritten before the SPA catch-all");
+});
+
+test("MCP rejects oversized batches before dispatch", async () => {
+    const batch = Array.from({ length: MAX_BATCH_SIZE + 1 }, (_, id) => ({ jsonrpc: "2.0", id, method: "ping" }));
+    const response = await callMcp(batch, "198.51.100.299");
+    assert.equal(response.statusCode, 200);
+    assert.equal(response.body.length, 1);
+    assert.equal(response.body[0].id, null);
+    assert.equal(response.body[0].error.code, -32600);
+    assert.equal(response.body[0].error.message, `Batch exceeds the ${MAX_BATCH_SIZE}-message limit.`);
 });
 
 test("MCP sends no body for notifications, including a batch of them", async () => {

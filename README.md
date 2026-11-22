@@ -63,7 +63,7 @@ Vercel's Hobby plan allows **12 Serverless Functions per deployment**. The 13th 
 The catalogue is exposed as a Model Context Protocol server, so an agent can go from a brief to a working `@font-face` rule without scraping HTML.
 
 - **Endpoint:** `POST https://typace.ace-base.cc/api/mcp`, also reachable at `https://typace.ace-base.cc/mcp`
-- **Transport:** stateless Streamable HTTP, JSON-RPC 2.0, one message per request, no session id — safe on serverless because no state survives between calls
+- **Transport:** stateless Streamable HTTP, JSON-RPC 2.0, one message or batch per request (batches are capped at 25), no session id — safe on serverless because no state survives between calls
 - **Auth:** none. The per-IP limit is 120 requests/minute by default (`TYPACE_MCP_RATE_LIMIT`)
 - **Discovery:** a `GET` returns 405 with the protocol, endpoint and tool names as JSON
 

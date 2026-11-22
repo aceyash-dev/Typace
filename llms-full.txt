@@ -72,7 +72,7 @@ Resources: `typace://catalog`, `typace://formats`, `typace://fonts/{slug}`, `typ
 - Tools resolve in-process, so one MCP call costs one rate-limit unit, not two.
 - Every tool is annotated `readOnlyHint: true`, and data tools return `structuredContent` alongside the text block.
 - `completion/complete` suggests font slugs for `typace://fonts/{slug}`; `logging/setLevel` is accepted and ignored.
-- Only POST is accepted; a GET returns 405 describing the endpoint. Notifications receive 202 with no body, including a batch made only of notifications.
+- Only POST is accepted; a GET returns 405 describing the endpoint. Batches are limited to 25 messages; larger batches return a JSON-RPC invalid-request error without dispatching items. Notifications receive 202 with no body, including a batch made only of notifications.
 
 ### GET /api/openapi.json
 

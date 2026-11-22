@@ -306,10 +306,10 @@ export default async function handler(req, res) {
                     tags: ["MCP"],
                     operationId: "mcp",
                     summary: "Model Context Protocol endpoint",
-                    description: "Stateless Streamable HTTP MCP server speaking JSON-RPC 2.0. One message per POST, JSON response, no session id. Exposes read-only tools (search_fonts, list_fonts, get_font, get_font_css, list_formats, catalog_health), resources (typace://catalog, typace://fonts/{slug}, typace://font/{slug}.css), and a pick-a-font prompt. Never exposes the commit endpoint or any write operation.",
+                    description: "Stateless Streamable HTTP MCP server speaking JSON-RPC 2.0. One message or a batch of up to 25 messages per POST, JSON response, no session id. Larger batches are rejected without dispatching items. Exposes read-only tools (search_fonts, list_fonts, get_font, get_font_css, list_formats, catalog_health), resources (typace://catalog, typace://fonts/{slug}, typace://font/{slug}.css), and a pick-a-font prompt. Never exposes the commit endpoint or any write operation.",
                     requestBody: {
                         required: true,
-                        content: { "application/json": { schema: { type: "object", description: "A JSON-RPC 2.0 request or notification." } } }
+                        content: { "application/json": { schema: { oneOf: [{ type: "object" }, { type: "array", maxItems: 25, items: { type: "object" } }], description: "A JSON-RPC 2.0 request, notification, or batch of up to 25 messages." } } }
                     },
                     responses: {
                         "200": { description: "JSON-RPC response. Notifications receive 202 with no body." },

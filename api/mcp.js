@@ -1,10 +1,10 @@
 import { enforceRateLimit } from "./_lib/rate-limit.js";
 import { applyCommonHeaders, sendJSON } from "./_lib/respond.js";
 import { dispatch, err } from "./_lib/mcp/dispatch.js";
-import { SUPPORTED_PROTOCOLS } from "./_lib/mcp/constants.js";
+import { MAX_BATCH_SIZE, SUPPORTED_PROTOCOLS } from "./_lib/mcp/constants.js";
 import { TOOLS } from "./_lib/mcp/tools.js";
 
-// Stateless Streamable HTTP MCP adapter. One JSON-RPC message per POST and a
+// Stateless Streamable HTTP MCP adapter. One JSON-RPC message or bounded batch per POST and a
 // JSON response — no session, no server-initiated SSE. Vercel may serve each
 // request from a different instance, so there is nothing safe to keep between
 // calls, and a client that has to hold a session id would break on scale-out.
@@ -59,6 +59,9 @@ export default async function handler(req, res) {
     // notifications produces no body at all. Answering one with `id: null` makes
     // strict clients treat the whole exchange as a protocol error.
     if (Array.isArray(payload)) {
+        if (payload.length > MAX_BATCH_SIZE) {
+            return sendJSON(req, res, 200, [err(null, -32600, `Batch exceeds the ${MAX_BATCH_SIZE}-message limit.`)]);
+        }
         const results = await Promise.all(payload.map((message) => dispatch(message)));
         const responses = results.filter((_, index) => !isNotification(payload[index]));
         if (!responses.length) return res.status(202).end();

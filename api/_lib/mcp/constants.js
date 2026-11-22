@@ -3,6 +3,7 @@
 
 export const LATEST_PROTOCOL = "2025-06-18";
 export const SUPPORTED_PROTOCOLS = new Set([LATEST_PROTOCOL, "2025-03-26"]);
+export const MAX_BATCH_SIZE = 25;
 
 export const DEFAULT_LIMIT = 20;
 export const MAX_LIMIT = 50;
