@@ -2,11 +2,10 @@
    Reset, element defaults, focus rings, global guards.
    Part of the Typace stylesheet split — see src/styles/index.css. */
 
-:root {font-family: "Grandstander", cursive; color: var(--ink); background: var(--bg-warm); font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; color-scheme: light;}
+:root {font-family: "Grandstander", cursive; color: var(--ink); background: var(--bg-warm); font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;}
 * {box-sizing: border-box;}
-html {min-width: 320px; scroll-behavior: smooth; scroll-padding-top: 24px;}
-body {margin: 0; min-width: 320px; background: var(--bg); color: var(--text); transition: background .2s ease, color .2s ease;}
-body {font-family: inherit;}
+html {min-width: 320px; scroll-behavior: smooth;}
+body {margin: 0; min-width: 320px; background: var(--bg); color: var(--text); transition: background .2s ease, color .2s ease;font-family: inherit;}
 button {font-family: inherit;}
 
 /* Android Chrome draws its own clear button inside type="search", which landed
@@ -32,22 +31,17 @@ select:focus-visible {outline: 3px solid var(--accent); outline-offset: 3px;}
 button:disabled {cursor: not-allowed; opacity: .55;}
 :root {color-scheme: light;}
 html {scroll-padding-top: 32px;}
-body {background-color: var(--bg); background-image: linear-gradient(to right, color-mix(in srgb, var(--line) 20%, transparent) 1px, transparent 1px); background-size: 40px 100%;}
+body {background-color: var(--bg);}
 ::selection {background: var(--accent); color: var(--paper);}
 .hgi {display: inline-block; flex: 0 0 auto; font-size: 18px; line-height: 1; vertical-align: middle;}
-body {background-image:
-    radial-gradient(ellipse at 8% 4%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 28rem),
-    linear-gradient(to right, color-mix(in srgb, var(--line) 18%, transparent) 1px, transparent 1px); background-size: auto, 48px 100%;}
-body {background-image: radial-gradient(ellipse at 12% 0%, color-mix(in srgb, var(--accent-soft) 44%, transparent), transparent 34rem);}
+body { background-size: auto, 48px 100%;background-image: radial-gradient(ellipse at 12% 0%, color-mix(in srgb, var(--accent-soft) 44%, transparent), transparent 34rem);}
 @media (prefers-reduced-motion: reduce) {
   * {scroll-behavior:auto; animation-duration:.01ms; animation-iteration-count:1; transition-duration:.01ms !important;}
   *::before {scroll-behavior:auto; animation-duration:.01ms; animation-iteration-count:1; transition-duration:.01ms !important;}
   *::after {scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
 }
-html {-webkit-text-size-adjust: 100%; text-size-adjust: 100%;}
-html {overflow-x: clip;}
-body {overflow-x: clip;}
-body {min-height: 100dvh;}
+html {-webkit-text-size-adjust: 100%; text-size-adjust: 100%;overflow-x: clip;}
+body {overflow-x: clip;min-height: 100dvh;}
 h1 {text-wrap: balance;}
 h2 {text-wrap: balance;}
 :target {scroll-margin-top: 90px;}
