@@ -4,6 +4,8 @@ const REPOSITORY = process.env.TYPACE_REPOSITORY || "aceyash-dev/Typace";
 const CACHE_TTL_MS = 60_000;
 let cachedCommit = null;
 let cachedAt = 0;
+let failedAt = 0;
+const FAILURE_BACKOFF_MS = 30_000;
 
 // One response path: _lib/respond.js sets the shared CORS, versioning, ETag and
 // X-Request-Id headers. The local copy here had drifted, so /api/commit
@@ -81,10 +83,13 @@ async function resolveCommit() {
 
     if (deploymentSha && /^[a-f0-9]{7,40}$/i.test(deploymentSha)) {
         let fromGitHub = null;
-        try {
-            fromGitHub = await fetchGitHubCommit(deploymentSha);
-        } catch {
-            // Deployment metadata is still useful if GitHub is unavailable.
+        // Skip the GitHub round trip when the deployment already supplies everything.
+        if (!deploymentMessage || !validTimestamp(deploymentDate)) {
+            try {
+                fromGitHub = await fetchGitHubCommit(deploymentSha);
+            } catch {
+                // Deployment metadata is still useful if GitHub is unavailable.
+            }
         }
 
         return normalizeCommit({
@@ -113,8 +118,16 @@ export default async function handler(req, res) {
     }
     if (!(await enforceRateLimit(req, res))) return;
 
-    if (cachedCommit && Date.now() - cachedAt < CACHE_TTL_MS) {
+    const now = Date.now();
+    if (cachedCommit && (now - cachedAt < CACHE_TTL_MS || now - failedAt < FAILURE_BACKOFF_MS)) {
         return sendJSON(req, res, 200, cachedCommit, { cache: CACHE_CONTROL });
+    }
+    // Do not hammer a failing upstream: answer 502 for a short window instead of retrying per request.
+    if (!cachedCommit && failedAt && now - failedAt < FAILURE_BACKOFF_MS) {
+        return sendJSON(req, res, 502, {
+            error: "Unable to resolve the current Typace commit.",
+            code: "COMMIT_LOOKUP_FAILED"
+        });
     }
 
     try {
@@ -130,6 +143,7 @@ export default async function handler(req, res) {
         cachedAt = Date.now();
         return sendJSON(req, res, 200, commit, { cache: CACHE_CONTROL });
     } catch (error) {
+        failedAt = Date.now();
         console.error("Typace commit metadata lookup failed:", error);
         return sendJSON(req, res, 502, {
             error: "Unable to resolve the current Typace commit.",

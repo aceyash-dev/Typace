@@ -11,7 +11,8 @@ import { TOOLS } from "./_lib/mcp/tools.js";
 //
 // The protocol itself lives in _lib/mcp/*; this file only does HTTP.
 
-const isNotification = (message) => message?.id === undefined || message?.id === null;
+const isMessage = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+const isNotification = (message) => isMessage(message) && (message.id === undefined || message.id === null);
 
 export default async function handler(req, res) {
     applyCommonHeaders(res, req, {

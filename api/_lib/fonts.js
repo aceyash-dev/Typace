@@ -359,7 +359,9 @@ export async function listFonts() {
 export function getCatalogStatus() {
     return {
         cached: Boolean(cachedCatalog),
-        stale: Boolean(cachedCatalog) && Date.now() - cachedCatalogAt >= CATALOG_CACHE_TTL_MS,
+        // Staleness is measured from the last successful build; cachedCatalogAt is
+        // rewound to schedule the retry and would hide a failing rebuild.
+        stale: Boolean(cachedCatalog) && catalogBuiltAt > 0 && Date.now() - catalogBuiltAt >= CATALOG_CACHE_TTL_MS,
         ageSeconds: catalogBuiltAt ? Math.round((Date.now() - catalogBuiltAt) / 1000) : null,
         issue: catalogIssue
     };

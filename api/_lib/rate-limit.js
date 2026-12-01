@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash } from "node:crypto";
 
 import { API_VERSION } from "./respond.js";
 
@@ -30,6 +30,8 @@ export function limitForScope(scope = "api") {
     return SCOPE_LIMITS[scope] ?? DEFAULT_LIMIT;
 }
 
+const ANON_BUCKETS = 32;
+
 function getClientKey(req) {
     // On Vercel, x-real-ip is set by the platform. Do not trust
     // client-supplied x-forwarded-for values, which can be trivially spoofed.
@@ -37,10 +39,14 @@ function getClientKey(req) {
     const candidate = Array.isArray(realIp) ? realIp[0] : realIp;
     const ip = String(candidate || "").trim().slice(0, 128);
     // No client identity available (a proxy that strips the header, a local
-    // run). Pooling every such caller into one bucket would turn the per-IP
-    // budget into a global outage, so each anonymous request gets its own key
-    // and is limited on its own merits instead.
-    return ip || `anon:${randomUUID()}`;
+    // run). One shared bucket would turn the per-IP budget into a global outage,
+    // and a key per request would disable the limit. Hash coarse request
+    // signals into a small fixed set of buckets: bounded memory and Redis keys,
+    // and one noisy caller only exhausts its own bucket.
+    if (ip) return ip;
+    const signal = `${req.headers?.["user-agent"] || ""}|${req.headers?.["accept-language"] || ""}`;
+    const bucket = createHash("sha256").update(signal).digest().readUInt16BE(0) % ANON_BUCKETS;
+    return `anon:${bucket}`;
 }
 
 function outcome(count, limit, windowStart, now) {

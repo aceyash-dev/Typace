@@ -501,23 +501,29 @@ test("primary orange controls use AA-contrast text in both themes", async () => 
     assert.match(css, /\.view-switch button\.active \{background: var\(--accent\); color: var\(--ink\);\}/);
 });
 
-test("requests without a trusted client address are not pooled into one bucket", async () => {
-    // Every header-less caller used to share the key "unknown", so the per-IP
-    // budget became one global 60/min cap for the whole API.
+test("requests without a trusted client address share a bounded set of buckets", async () => {
+    // A fresh key per request made the limit a no-op and grew the shared store
+    // without bound; a single key made the per-IP budget one global cap.
     const now = Date.now();
-    let pooled = null;
+    const anon = (agent) => ({ headers: { "user-agent": agent } });
+    let blocked = null;
     for (let i = 0; i < 65; i++) {
-        const result = checkRateLimit({ headers: {} }, now + i, "api");
-        if (!result.allowed) { pooled = i; break; }
+        if (!checkRateLimit(anon("agent-a"), now + i, "api").allowed) { blocked = i; break; }
     }
-    assert.equal(pooled, null, "anonymous callers must not share one budget");
+    assert.equal(blocked, 60, "identical anonymous callers must be limited");
+
+    // A caller with a different signature is not starved by the exhausted bucket.
+    let other = null;
+    for (const agent of ["agent-b", "agent-c", "agent-d", "agent-e", "agent-f"]) {
+        if (checkRateLimit(anon(agent), now + 70, "api").allowed) { other = agent; break; }
+    }
+    assert.ok(other, "distinct anonymous callers keep separate budgets");
 
     // An identified client is still limited on its own budget.
     const client = { headers: { "x-real-ip": "203.0.113.9" } };
-    let blocked = null;
+    blocked = null;
     for (let i = 0; i < 65; i++) {
-        const result = checkRateLimit(client, now + i, "api");
-        if (!result.allowed) { blocked = i; break; }
+        if (!checkRateLimit(client, now + i, "api").allowed) { blocked = i; break; }
     }
     assert.equal(blocked, 60);
 });
@@ -989,7 +995,7 @@ test("image providers are keyless and stay in sync across client, proxy, and Ope
     for (const id of direct) assert.ok(KEYLESS_PROVIDER_IDS.includes(id));
 
     const response = mockResponse();
-    await openapiHandler({ method: "GET" }, response);
+    await openapiHandler({ method: "GET", headers: { "x-real-ip": "198.51.100.250" } }, response);
     const parameter = response.body.paths["/api/image"].get.parameters.find(entry => entry.name === "provider");
     assert.deepEqual(parameter.schema.enum, KEYLESS_PROVIDER_IDS);
 

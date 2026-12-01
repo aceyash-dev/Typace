@@ -40,10 +40,9 @@ export default function CookieConsent() {
   }
 
   function closeSettings() {
+    // Focus is restored in the settingsOpen effect cleanup, once the background
+    // is no longer inert; focusing here would be ignored.
     setSettingsOpen(false);
-    if (previousFocusRef.current instanceof HTMLElement && previousFocusRef.current.isConnected) {
-      previousFocusRef.current.focus();
-    }
   }
 
   useEffect(() => {
@@ -86,6 +85,8 @@ export default function CookieConsent() {
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       backgroundNodes.forEach((element, index) => { element.inert = previousInert[index]; });
+      const previous = previousFocusRef.current;
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus();
     };
   }, [settingsOpen]);
 

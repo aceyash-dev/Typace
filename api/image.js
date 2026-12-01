@@ -65,9 +65,11 @@ function baseProviders() {
 }
 
 async function fetchImage(url, timeoutMs = PROVIDER_TIMEOUT_MS) {
+  const budgetMs = Math.max(250, timeoutMs);
+  const bodyDeadline = Date.now() + budgetMs;
   const response = await fetch(url, {
     redirect: "follow",
-    signal: AbortSignal.timeout(Math.max(250, timeoutMs)),
+    signal: AbortSignal.timeout(budgetMs),
     headers: { Accept: "image/*" },
   });
   if (!response.ok) {
@@ -100,7 +102,15 @@ async function fetchImage(url, timeoutMs = PROVIDER_TIMEOUT_MS) {
   let total = 0;
   try {
     while (true) {
-      const { done, value } = await reader.read();
+      // The whole body read shares the provider budget, so a slow-drip source
+      // falls through to the next provider instead of holding the function open.
+      const left = bodyDeadline - Date.now();
+      if (left <= 0) throw new Error("body_timeout");
+      let timer;
+      const { done, value } = await Promise.race([
+        reader.read(),
+        new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("body_timeout")), left); }),
+      ]).finally(() => clearTimeout(timer));
       if (done) break;
       total += value.byteLength;
       if (total > MAX_BYTES) {

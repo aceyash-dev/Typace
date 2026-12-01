@@ -1,7 +1,7 @@
 // Tool registry and implementations. Every tool is read-only and resolves
 // in-process through _lib/fonts.js — never over HTTP — so one MCP call costs one
 // rate-limit unit rather than two.
-import { listFonts, findFont, normalize, matchesTerms, fontFaceCss, fontFileUrl, parseStyleFilters, matchesStyle } from "../fonts.js";
+import { listFonts, getCatalogStatus, findFont, normalize, matchesTerms, fontFaceCss, fontFileUrl, parseStyleFilters, matchesStyle } from "../fonts.js";
 import { API_VERSION } from "../respond.js";
 import { FORMATS, DEFAULT_LIMIT, MAX_LIMIT, LICENCE } from "./constants.js";
 import { OUTPUT_SCHEMAS } from "./schemas.js";
@@ -116,7 +116,7 @@ export async function callTool(name, args = {}) {
     switch (name) {
         case "search_fonts": {
             const terms = normalize(String(args.query || "")).split("-").filter(Boolean);
-            if (!terms.length) return json({ total: 0, fonts: [] });
+            if (!terms.length) throw new InvalidParamsError("A 'query' argument is required.");
             const { format, error } = normaliseFormat(args.format);
             if (error) return failure(error);
             const { filters, error: styleError } = parseStyleFilters(args);
@@ -157,10 +157,12 @@ export async function callTool(name, args = {}) {
 
         case "catalog_health": {
             const fonts = await listFonts();
+            const catalog = getCatalogStatus();
             return json({
-                status: fonts.length ? "ok" : "degraded",
+                status: fonts.length && !catalog.issue ? "ok" : "degraded",
                 count: fonts.length,
                 formats: formatCounts(fonts),
+                catalog,
                 apiVersion: API_VERSION,
             });
         }

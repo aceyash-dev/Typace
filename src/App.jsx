@@ -202,8 +202,8 @@ export default function App() {
       // dialog already pushed instead of stacking a new one per arrow key.
       const opened = Boolean(window.history.state && window.history.state.typaceFont);
       const url = "/browse/font/" + slug;
-      if (opened) window.history.replaceState({ typaceFont: slug }, "", url);
-      else window.history.pushState({ typaceFont: slug }, "", url);
+      if (opened) window.history.replaceState({ ...window.history.state, typaceFont: slug }, "", url);
+      else window.history.pushState({ typaceFont: slug, pushed: true }, "", url);
     }
   }
   function closeFont() {
@@ -212,7 +212,9 @@ export default function App() {
     // Opening pushed an entry, so closing steps back to it. Pushing another
     // entry left /browse/font/<slug> in the history and made Back reopen the
     // sheet the user had just dismissed.
-    if (window.history.state && window.history.state.typaceFont) window.history.back();
+    // An entry the app did not push (a deep link) has nothing behind it to
+    // return to: back() would land on the deep-link URL and reopen its font.
+    if (window.history.state && window.history.state.typaceFont && window.history.state.pushed) window.history.back();
     else window.history.replaceState({}, "", "/browse");
   }
 
@@ -220,7 +222,10 @@ export default function App() {
   useEffect(() => {
     if (!deepSlug || !fonts.length) return;
     const match = fonts.find((item) => slugFor(item) === deepSlug);
-    if (match) setSelectedFont(match);
+    if (match) {
+      setSelectedFont(match);
+      if (!window.history.state?.typaceFont) window.history.replaceState({ typaceFont: deepSlug, pushed: false }, "", window.location.href);
+    }
   }, [deepSlug, fonts]);
 
   // Keep the sheet in sync with browser back/forward.
