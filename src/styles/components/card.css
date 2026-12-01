@@ -50,7 +50,8 @@
 .font-card .specimen-button.is-loading { position: relative; overflow: hidden; }
 .font-card .specimen-button.is-loading .specimen,
 .font-card .specimen-button.is-loading .specimen-caption { opacity: .35; }
-.font-card .specimen-button.is-failed .specimen { opacity: .5; }
+.font-card .specimen-button.is-failed .specimen,
+.font-card .specimen-button.is-unavailable .specimen { opacity: .5; }
 .font-card .specimen-button.is-loading::after {
   position: absolute;
   inset: 0;

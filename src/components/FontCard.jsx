@@ -8,15 +8,14 @@ const PANGRAM = "The quick brown fox";
 
 /** Full font specimen card; preview and peek variants live in separate components. */
 export default function FontCard({ font, onPreview, onCopy, onDownload, copied }) {
-  const { ref, loaded, failed } = useVisibleFont(font);
+  const { ref, status } = useVisibleFont(font);
   const reduceMotion = useReducedMotion();
   const family = familyFor(font);
   const format = fontTypeLabel(font);
   const size = fontSizeLabel(font);
   const downloadName = downloadNameFor(font);
   const downloadHref = usableFont(font) ? fontUrl(font) : "";
-  const state = loaded ? "ready" : failed ? "failed" : "loading";
-  const specimenStyle = loaded ? { fontFamily: '"' + family + '", sans-serif' } : undefined;
+  const specimenStyle = status === "ready" ? { fontFamily: '"' + family + '", sans-serif' } : undefined;
 
   return (
     <motion.article
@@ -30,7 +29,7 @@ export default function FontCard({ font, onPreview, onCopy, onDownload, copied }
       transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
       layout
     >
-      <button className={"specimen-button is-" + state} type="button" onClick={() => onPreview(font)} aria-label={"Preview " + font.name}>
+      <button className={"specimen-button is-" + status} type="button" onClick={() => onPreview(font)} aria-label={"Preview " + font.name}>
         <span className="specimen" style={specimenStyle}>Aa</span>
         <span className="specimen-caption" style={specimenStyle}>{PANGRAM}</span>
       </button>

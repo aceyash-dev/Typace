@@ -8,7 +8,8 @@
 .peek-sample {display: flex; flex: 1 1 auto; align-items: center; justify-content: center; min-height: 132px; padding: 18px 14px; border: 0; background: transparent; cursor: pointer; text-align: center;}
 .peek-glyph {display: block; width: 100%; max-width: 100%; overflow: hidden; color: var(--text); font-size: clamp(24px, 3.2vw, 40px); line-height: 1.05; letter-spacing: -.02em; text-overflow: ellipsis; white-space: nowrap;}
 .peek-glyph.is-loading {opacity: .3;}
-.peek-glyph.is-failed {opacity: .5;}
+.peek-glyph.is-failed,
+.peek-glyph.is-unavailable {opacity: .5;}
 .peek-bar {display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--line);}
 .peek-format {color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .12em;}
 .peek-actions {display: flex; gap: 2px;}
