@@ -12,9 +12,10 @@
     "test": "node --test"
   },
   "dependencies": {
+    "glisse": "^1.0.2",
+    "motion": "^14.1.0",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0",
-    "motion": "^14.1.0"
+    "react-dom": "^19.3.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.1.2",

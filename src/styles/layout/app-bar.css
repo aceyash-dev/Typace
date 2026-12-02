@@ -1,0 +1,88 @@
+/* layout/app-bar.css
+   The app bar floats over every page as a glass pill (glisse Glass). The header
+   is only a fixed, click-through positioner; the bar itself takes the pointer.
+   Loaded last so it overrides the sticky header rules in layout.css and the
+   per-page header overrides. */
+
+.site-header {
+  position: fixed;
+  top: 12px;
+  right: 0;
+  left: 0;
+  z-index: 130;
+  display: flex;
+  justify-content: center;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  pointer-events: none;
+}
+
+.site-header .app-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-sizing: border-box;
+  width: min(1180px, calc(100% - 40px));
+  min-height: 60px;
+  padding: 8px 8px 8px 20px;
+  border-radius: 999px;
+}
+
+/* Content starts below the floating bar. */
+.app-shell {padding-top: 92px;}
+
+.site-header .brand {gap: 10px;}
+
+/* No icon boxes: the summary is just the glyph. */
+.site-header .account-popover > summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 6px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+}
+
+.site-header .header-account-link {min-height: 40px;}
+
+@media (max-width: 760px) {
+  .site-header {top: 10px;}
+  .site-header .app-bar {
+    width: calc(100% - 20px);
+    min-height: 52px;
+    padding: 6px 6px 6px 14px;
+    gap: 8px;
+  }
+  .app-shell {padding-top: 76px;}
+}
+
+/* Browse owns a sticky header in pages/browse.css; the floating bar overrides it. */
+.browse-page .site-header {
+  position: fixed;
+  top: 12px;
+  padding: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@media (max-width: 760px) {
+  .browse-page .site-header {top: 10px; padding: 0;}
+  /* Phones: the account link keeps its icon; the label would overflow the pill. */
+  .site-header .header-account-link span {display: none;}
+  .site-header .header-account-link {min-height: 40px; padding: 0 8px;}
+}

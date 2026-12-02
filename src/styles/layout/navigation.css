@@ -1,170 +1,35 @@
 /* layout/navigation.css
-   Site navigation: inline desktop links, floating pill, docked mobile bar.
-   Part of the Typace stylesheet split — see src/styles/index.css. */
+   Position, visibility and phone docking for the main navigation. The tabs
+   themselves are glisse's TabBar, so the glass, selection and sizing come from
+   the library. Part of the Typace stylesheet split — see src/styles/index.css. */
 
-.main-nav {display: flex; align-items: center; gap: 34px; margin-left: auto;}
-.main-nav a {position: relative; padding: 29px 0 27px; color: var(--muted); font-size: 13px; font-weight: 650; transition: color .15s ease;}
-.main-nav a:hover {color: var(--text);}
-.main-nav a.nav-active {color: var(--text);}
-.main-nav a.nav-active::after {position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: var(--accent); content: "";}
-@media (max-width: 700px) {
-  .main-nav a {padding: 24px 0; font-size: 11px;}
-}
-@media (max-width: 390px) {
-  .main-nav {gap: 9px;}
-  .main-nav a {font-size: 10px;}
-}
-.main-nav a {padding: 31px 0 28px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase;}
-@media (max-width: 900px) {
-  .main-nav {order: 3; width: 100%; margin: 0; justify-content: flex-start;}
-  .main-nav a {padding: 12px 0 10px;}
-}
-.main-nav {gap: clamp(20px, 3vw, 42px);}
-.main-nav a {padding: 34px 0 31px; font-size: 12px; letter-spacing: .015em;}
-.main-nav a.nav-active::after {height: 3px; background: var(--accent);}
-@media (max-width: 980px) {
-  .main-nav {gap: 20px;}
-}
-@media (max-width: 700px) {
-  .main-nav {gap: 18px;}
-  .main-nav a {padding: 13px 0 12px;}
-}
-/* Floating navigation ---------------------------------------------------
-   The nav is rendered as a sibling of <header>, not a child: the sticky header
-   uses backdrop-filter, which becomes the containing block for position:fixed
-   and would pin the nav to the header box instead of the viewport. It is
-   therefore fixed at every size — a pill at the top on desktop, docked at the
-   bottom on phones — and this is the only place that decides which.
-
-   This block previously carried four near-identical !important override groups,
-   one of them outside any media query, which forced the mobile bottom position
-   onto desktop and dropped env(safe-area-inset-bottom) entirely. */
-
+/* The wrapper is a sibling of <header> so the bar's backdrop-filter cannot
+   become the containing block for this fixed element. */
 .main-nav.floating-nav {
   position: fixed;
   z-index: 120;
-  top: 18px;
+  top: 84px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 5px;
-  border: 1px solid color-mix(in srgb, #ffffff 62%, var(--line));
-  border-radius: 999px;
-  /* Glass: translucent enough to read the page through it, with the saturation
-     boost that stops blurred cream turning grey, and a lit top edge. */
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
-  box-shadow: 0 12px 38px rgba(48,37,29,.16), inset 0 1px 0 rgba(255,255,255,.72);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  transition: top .22s ease, box-shadow .22s ease, background .22s ease;
-}
-.main-nav.floating-nav a {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 38px;
-  padding: 0 17px;
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 750;
-  white-space: nowrap;
-  transition: background .18s ease, color .18s ease, transform .18s ease;
+  transition: opacity .22s ease, transform .22s ease, visibility 0s linear;
 }
-.main-nav.floating-nav a:hover {color: var(--text);}
-.main-nav.floating-nav a.nav-active {color: var(--text); background: var(--surface-muted);}
-.main-nav.floating-nav a.nav-explore {color: var(--paper-soft); background: var(--accent);}
-.main-nav.floating-nav a.nav-explore:hover {background: var(--accent-dark);}
-.main-nav.floating-nav a .hgi {font-size: 14px;}
 
 /* Hidden / visible, direction-aware: it leaves the way it arrived. */
-.main-nav.floating-nav.nav-hidden {opacity: 0; visibility: hidden; pointer-events: none;}
-.main-nav.floating-nav.nav-visible {opacity: 1; visibility: visible; pointer-events: auto;}
-@media (max-width: 760px) {
-  .main-nav.floating-nav.nav-hidden {transform: translate(-50%, 18px);}
-  .main-nav.floating-nav.nav-visible {transform: translate(-50%, 0);}
-}
-@media (min-width: 761px) {
-  .main-nav.floating-nav.nav-hidden {transform: translate(-50%, -14px);}
-  .main-nav.floating-nav.nav-visible {transform: translate(-50%, 0);}
-}
+.main-nav.floating-nav.nav-hidden {opacity: 0; visibility: hidden; pointer-events: none; transform: translate(-50%, -14px);}
+.main-nav.floating-nav.nav-visible {opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0);}
 
 /* Phones: dock to the bottom and clear the gesture bar. */
 @media (max-width: 760px) {
   .main-nav.floating-nav {
     top: auto;
     bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-    z-index: 200;
     width: min(440px, calc(100vw - 24px));
-    max-width: calc(100vw - 24px);
-    justify-content: space-between;
-    gap: 4px;
-    padding: 6px;
-    border-radius: 22px;
-    transition: opacity .24s ease, transform .28s ease, visibility 0s;
   }
-  /* Explicit heights: with only min-heights, the active pill grew taller than
-     the bar and hung out of the bottom of it. */
-  .main-nav.floating-nav {height: 60px; align-items: center; overflow: hidden;}
-  .main-nav.floating-nav a {
-    flex: 1 1 0;
-    min-width: 0;
-    height: 48px;
-    min-height: 0;
-    padding: 0 10px;
-    font-size: 12px;
-    border-radius: 16px;
-    justify-content: center;
-  }
-  .main-nav.floating-nav a.nav-explore {flex: 1.15;}
-  .main-nav.floating-nav.nav-hidden {transition: opacity .24s ease, transform .28s ease, visibility 0s linear .28s;}
-  .main-nav.floating-nav.nav-hidden a {opacity: 0; transform: translateY(7px);}
-  .main-nav.floating-nav.nav-visible a {opacity: 1; transform: translateY(0);}
-}
-
-/* Narrow phones: icons only, so three targets still fit. */
-@media (max-width: 380px) {
-  .main-nav.floating-nav {width: calc(100vw - 20px);}
-  .main-nav.floating-nav a {flex-direction: column; gap: 2px; height: 48px; min-height: 0; padding: 4px 7px; font-size: 9px;}
-  .main-nav.floating-nav a > .hgi {font-size: 19px;}
-  .main-nav.floating-nav a > span {display: none;}
-  .main-nav.floating-nav a.nav-active > span {display: inline;}
-  /* Explore is the primary action; it keeps its label at every width. */
-  .main-nav.floating-nav a.nav-explore > span {display: inline;}
-  .main-nav.floating-nav a.nav-explore > .hgi:nth-of-type(2) {display: none;}
+  .main-nav.floating-nav.nav-hidden {transform: translate(-50%, 18px);}
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .main-nav.floating-nav, .main-nav.floating-nav a {transition: none;}
-}
-
-.header-account-link {display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:40px; padding:0 10px; color:var(--text); font-size:12px; font-weight:750; text-decoration:none;}
-.header-account-link:hover {color:var(--accent-dark);}
-.header-account-link .hgi {font-size:16px;}
-@media (max-width:760px) {
-  .header-account-link {min-height:36px; padding:0 4px; font-size:11px;}
-  .header-account-link .hgi {display:none;}
-}
-.main-nav {gap:clamp(16px, 2.8vw, 34px);}
-.main-nav a {display:inline-flex; align-items:center; gap:7px; white-space:nowrap;}
-.main-nav a > .hgi {font-size:15px;}
-@media (max-width:760px) {
-  .main-nav {gap:12px;}
-  .main-nav a {gap:4px; font-size:11px;}
-  .main-nav a > .hgi {font-size:14px;}
-}
-
-/* Home page only: the floating nav shows labels instead of icons on small
-   screens. Moved out of pages/home.css — the nav is a layout concern, and the
-   .home-page prefix keeps the higher specificity it had there. */
-@media (max-width: 760px) {
-  .home-page .main-nav.floating-nav a > .hgi {display: none;}
-  .home-page .main-nav.floating-nav a > span {display: inline;}
-  .home-page .main-nav.floating-nav a {flex-direction: row; font-size: 11px; min-height: 44px;}
-  .home-page .main-nav.floating-nav a.nav-explore > .hgi:nth-of-type(2) {display: none;}
-  .home-page .main-nav.floating-nav {display: none !important;}
+  .main-nav.floating-nav {transition: none;}
 }

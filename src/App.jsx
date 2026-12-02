@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { Glass, TabBar } from "glisse";
+import "glisse/styles.css";
 import Icon from "./components/Icon.jsx";
 import FontCard from "./components/FontCard.jsx";
 import FontPeekTile from "./components/FontPeekTile.jsx";
@@ -308,8 +310,8 @@ export default function App() {
   return (
     <div className={"app-shell" + (isBrowse ? " browse-page" : isAccount ? " account-page" : isDevelopers ? " developers-route" : " home-page")}>
       <header className="site-header">
+        <Glass className="app-bar" variant="regular">
         <a className="brand" href="/" aria-label="Typace home">
-          <img className="brand-image" src="/icon-192.png" alt="" width="38" height="38" />
           <span className="brand-word">Typace</span>
           <span className="brand-beta">BETA</span>
         </a>
@@ -329,6 +331,7 @@ export default function App() {
             <a className="header-cta" href="/browse">Browse library <Icon name="arrow-up-right-01" /></a>
           </div>
         )}
+        </Glass>
       </header>
 
       {/* Rendered OUTSIDE <header> on purpose. The sticky header uses backdrop-filter,
@@ -337,9 +340,14 @@ export default function App() {
           of the viewport. As a sibling of the header it is fixed to the viewport again. */}
       {(isBrowse || isAccount || isDevelopers) && (
         <nav className={"main-nav floating-nav" + (navVisible ? " nav-visible" : " nav-hidden")} aria-label="Main navigation">
-          <a className={isAccount ? "nav-active" : ""} href="/account" aria-label="Account"><Icon name="user-circle" /><span>Account</span></a>
-          <a className={"nav-explore" + (isBrowse ? " nav-active" : "")} href="/browse" aria-label="Explore font library"><Icon name="compass" /><span>Explore</span>{isBrowse && <Icon name="arrow-up-right-01" />}</a>
-          <a className={isDevelopers ? "nav-active" : ""} href="/developers" aria-label="Developer"><Icon name="code" /><span>Developer</span></a>
+          <TabBar
+            items={[
+              { value: "account", label: "Account", icon: <Icon name="user-circle" />, href: "/account" },
+              { value: "browse", label: "Explore", icon: <Icon name="compass" />, href: "/browse" },
+              { value: "developers", label: "Developer", icon: <Icon name="code" />, href: "/developers" },
+            ]}
+            value={isAccount ? "account" : isBrowse ? "browse" : "developers"}
+          />
         </nav>
       )}
 
