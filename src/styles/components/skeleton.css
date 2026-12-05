@@ -63,3 +63,25 @@
 @media (prefers-reduced-motion: reduce) {
   .skeleton-line, .skeleton-specimen, .skeleton-chip { animation: none; }
 }
+
+/* MagicUI BorderBeam-style sweep on skeleton cards, themed with the accent. */
+.skeleton-card {position: relative; isolation: isolate;}
+.skeleton-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(from var(--beam-angle, 0deg), transparent 0 70%, var(--accent) 85%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: typace-beam 3s linear infinite;
+}
+@property --beam-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes typace-beam { to { --beam-angle: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-card::after {display: none;}
+}
