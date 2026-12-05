@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Glass, TabBar } from "glisse";
+import { TabBar } from "glisse";
 import "glisse/styles.css";
 import Icon from "./components/Icon.jsx";
 import FontCard from "./components/FontCard.jsx";
@@ -310,7 +310,7 @@ export default function App() {
   return (
     <div className={"app-shell" + (isBrowse ? " browse-page" : isAccount ? " account-page" : isDevelopers ? " developers-route" : " home-page")}>
       <header className="site-header">
-        <Glass className="app-bar" variant="regular">
+        <div className="app-bar">
         <a className="brand" href="/" aria-label="Typace home">
           <span className="brand-word">Typace</span>
           <span className="brand-beta">BETA</span>
@@ -331,7 +331,7 @@ export default function App() {
             <a className="header-cta" href="/browse">Browse library <Icon name="arrow-up-right-01" /></a>
           </div>
         )}
-        </Glass>
+        </div>
       </header>
 
       {/* Rendered OUTSIDE <header> on purpose. The sticky header uses backdrop-filter,
@@ -355,7 +355,7 @@ export default function App() {
         {!isBrowse && !isAccount && !isDevelopers && <motion.section className="hero" aria-labelledby="hero-title" initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: "easeOut" }}>
           <div className="hero-copy">
             <p className="eyebrow"><span className="eyebrow-line" /> THE FONT CATALOG</p>
-            <h1 id="hero-title">Type with<br /><span>full</span> <em>volume.</em></h1>
+            <h1 id="hero-title">Just a font library,<br /> <em>but not your average one.</em></h1>
             <p className="hero-description">A font library with a little more character. Preview typefaces, copy their CSS, and download the original files.</p>
             <a className="hero-link" href="/browse">Open the font library <Icon name="arrow-up-right-01" /></a>
           </div>
