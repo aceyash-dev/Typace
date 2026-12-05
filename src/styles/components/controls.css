@@ -184,3 +184,24 @@
 /* Keep text contrast above WCAG AA on the light orange hover surface. */
 :root[data-theme="dark"] .button-primary:hover,
 :root[data-theme="dark"] .header-cta:hover { background: var(--accent); color: var(--ink); }
+
+/* MagicUI InteractiveHoverButton fill: an accent dot expands to cover the button on hover. */
+.icon-button {position: relative; overflow: hidden; isolation: isolate;}
+.icon-button::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform .35s ease;
+}
+.icon-button:hover::before, .icon-button:focus-visible::before {transform: translate(-50%, -50%) scale(20);}
+.icon-button:hover, .icon-button:focus-visible {color: var(--paper-soft);}
+@media (prefers-reduced-motion: reduce) {
+  .icon-button::before {transition: none;}
+}
