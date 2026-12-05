@@ -15,6 +15,11 @@ export default function FontCard({ font, onPreview, onCopy, onDownload, copied }
   const size = fontSizeLabel(font);
   const downloadName = downloadNameFor(font);
   const downloadHref = usableFont(font) ? fontUrl(font) : "";
+  const handlePointerMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--spot-x", event.clientX - rect.left + "px");
+    event.currentTarget.style.setProperty("--spot-y", event.clientY - rect.top + "px");
+  };
   const specimenStyle = status === "ready" ? { fontFamily: '"' + family + '", sans-serif' } : undefined;
 
   return (
@@ -28,6 +33,7 @@ export default function FontCard({ font, onPreview, onCopy, onDownload, copied }
       whileTap={reduceMotion ? undefined : { scale: 0.997 }}
       transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
       layout
+      onPointerMove={reduceMotion ? undefined : handlePointerMove}
     >
       <button className={"specimen-button is-" + status} type="button" onClick={() => onPreview(font)} aria-label={"Preview " + font.name}>
         <span className="specimen" style={specimenStyle}>Aa</span>

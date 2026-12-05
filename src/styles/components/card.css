@@ -160,3 +160,18 @@
   0%, 90%, 100% {background-position: calc(-100% - var(--shiny-width)) 0;}
   30%, 60% {background-position: calc(100% + var(--shiny-width)) 0;}
 }
+
+/* MagicUI MagicCard spotlight (gradient mode), driven by --spot-x/--spot-y and themed with the accent. */
+.font-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+  background: radial-gradient(200px circle at var(--spot-x, -200px) var(--spot-y, -200px), color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%);
+}
+.font-card:hover::after {opacity: 1;}
+@media (prefers-reduced-motion: reduce) {
+  .font-card::after {display: none;}
+}
