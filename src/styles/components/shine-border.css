@@ -1,0 +1,20 @@
+/* MagicUI ShineBorder, themed: a slow accent sweep around a container's edge.
+   Apply `.shine-border` to a positioned container; it draws via ::after. */
+.shine-border {position: relative; isolation: isolate;}
+.shine-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: conic-gradient(from var(--beam-angle, 0deg), transparent 0 80%, var(--accent) 90%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: typace-beam 8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shine-border::after {display: none;}
+}

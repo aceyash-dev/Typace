@@ -113,7 +113,7 @@ export default function CookieConsent() {
         <div className="cookie-scrim" aria-hidden="true" />
       )}
       {!consent && !settingsOpen && (
-        <section className="cookie-banner" role="region" aria-label="Cookie consent">
+        <section className="cookie-banner shine-border" role="region" aria-label="Cookie consent">
           <div className="cookie-mark" aria-hidden="true">01</div>
           <div className="cookie-copy">
             <p className="cookie-kicker">YOUR PRIVACY / YOUR CALL</p>

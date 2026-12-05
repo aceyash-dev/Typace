@@ -241,7 +241,7 @@ export default function PreviewDialog({ font, onClose, onCopy, copied, onPrev, o
         onPointerCancel={endDrag}
       >
         <div className="sheet-grabber" aria-hidden="true"><span /></div>
-        <div className="preview-shell">
+        <div className="preview-shell shine-border">
           <div className="preview-head">
             <div>
               <span className="eyebrow">TYPE SPECIMEN / PREVIEW</span>
