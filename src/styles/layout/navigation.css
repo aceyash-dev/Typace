@@ -13,7 +13,7 @@
   transform: translateX(-50%);
   display: flex;
   justify-content: center;
-  transition: opacity .22s ease, transform .22s ease, visibility 0s linear;
+  transition: opacity .16s ease-out, transform .16s cubic-bezier(.2,.8,.2,1), visibility 0s linear;
 }
 
 /* Hidden / visible, direction-aware: it leaves the way it arrived. */

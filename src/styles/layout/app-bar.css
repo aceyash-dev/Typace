@@ -86,3 +86,9 @@
   .site-header .header-account-link span {display: none;}
   .site-header .header-account-link {min-height: 40px; padding: 0 8px;}
 }
+
+/* glisse accent: use the site orange instead of its default blue. */
+:root {
+  --lg-fill: var(--accent);
+  --lg-tint: var(--accent);
+}
