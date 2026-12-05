@@ -140,3 +140,23 @@
   .font-card, .font-card .specimen-button { transition: none; }
   .font-card .specimen-button.is-loading::after { animation: none; }
 }
+
+/* MagicUI AnimatedShinyText, themed: sweep uses the accent and the text colour. */
+.font-new-badge.shiny-text {
+  --shiny-width: 100px;
+  background-image: linear-gradient(90deg, transparent, var(--paper-soft) 50%, transparent), linear-gradient(var(--accent), var(--accent));
+  background-size: var(--shiny-width) 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0, 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  border-color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .font-new-badge.shiny-text {animation: shiny-text 2.4s cubic-bezier(.6,.6,0,1) infinite;}
+}
+@keyframes shiny-text {
+  0%, 90%, 100% {background-position: calc(-100% - var(--shiny-width)) 0;}
+  30%, 60% {background-position: calc(100% + var(--shiny-width)) 0;}
+}
