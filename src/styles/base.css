@@ -2,74 +2,108 @@
    Reset, element defaults, focus rings, global guards.
    Part of the Typace stylesheet split — see src/styles/index.css. */
 
-:root {font-family: "Grandstander", cursive; color: var(--ink); background: var(--bg-warm); font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;}
-* {box-sizing: border-box;}
-html {min-width: 320px; scroll-behavior: smooth;}
-body {margin: 0; min-width: 320px; background: var(--bg); color: var(--text); transition: background .2s ease, color .2s ease;font-family: inherit;}
-button {font-family: inherit;}
+:root {
+  color-scheme: light;
+  font-family: var(--display-font);
+  color: var(--ink);
+  background: var(--bg-warm);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 32px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100dvh;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse at 12% 0%, color-mix(in srgb, var(--accent-soft) 44%, transparent), transparent 34rem);
+  background-size: auto, 48px 100%;
+  color: var(--text);
+  font-family: inherit;
+  transition: background .2s ease, color .2s ease;
+}
 
 /* Android Chrome draws its own clear button inside type="search", which landed
    next to the app's own clear control as two ✕ icons. Hide the native one. */
 input[type="search"]::-webkit-search-cancel-button,
 input[type="search"]::-webkit-search-decoration,
 input[type="search"]::-webkit-search-results-button,
-input[type="search"]::-webkit-search-results-decoration {-webkit-appearance: none; appearance: none; display: none;}
-input {font-family: inherit;}
-select {font-family: inherit;}
-button {font-size: inherit;}
-input {font-size: inherit;}
-select {font-size: inherit;}
-button {-webkit-tap-highlight-color: transparent;}
-a {-webkit-tap-highlight-color: transparent;}
-select {-webkit-tap-highlight-color: transparent;}
-button {color: inherit;}
-a {color: inherit; text-decoration: none;}
-button:focus-visible {outline: 3px solid var(--accent); outline-offset: 3px;}
-a:focus-visible {outline: 3px solid var(--accent); outline-offset: 3px;}
-input:focus-visible {outline: 3px solid var(--accent); outline-offset: 3px;}
-select:focus-visible {outline: 3px solid var(--accent); outline-offset: 3px;}
-button:disabled {cursor: not-allowed; opacity: .55;}
-:root {color-scheme: light;}
-html {scroll-padding-top: 32px;}
-body {background-color: var(--bg);}
-::selection {background: var(--accent); color: var(--paper);}
-.hgi {display: inline-block; flex: 0 0 auto; font-size: 18px; line-height: 1; vertical-align: middle;}
-body { background-size: auto, 48px 100%;background-image: radial-gradient(ellipse at 12% 0%, color-mix(in srgb, var(--accent-soft) 44%, transparent), transparent 34rem);}
-@media (prefers-reduced-motion: reduce) {
-  * {scroll-behavior:auto; animation-duration:.01ms; animation-iteration-count:1; transition-duration:.01ms !important;}
-  *::before {scroll-behavior:auto; animation-duration:.01ms; animation-iteration-count:1; transition-duration:.01ms !important;}
-  *::after {scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
+input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
 }
-html {-webkit-text-size-adjust: 100%; text-size-adjust: 100%;overflow-x: clip;}
-body {overflow-x: clip;min-height: 100dvh;}
-h1 {text-wrap: balance;}
-h2 {text-wrap: balance;}
-:target {scroll-margin-top: 90px;}
 
-/* Space for the floating nav, which is bottom-anchored on phones only.
-   One definition, so the safe-area inset cannot be dropped by a later rule. */
-:root {--nav-clearance: 92px;}
-main {padding-bottom: calc(var(--nav-clearance) + env(safe-area-inset-bottom, 0px));}
+button, input, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button { color: inherit; }
+a { color: inherit; text-decoration: none; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+button:disabled { cursor: not-allowed; opacity: .55; }
+::selection { background: var(--accent); color: var(--paper); }
+.hgi { display: inline-block; flex: 0 0 auto; font-size: 18px; line-height: 1; vertical-align: middle; }
+
+h1, h2 { text-wrap: balance; }
+:target { scroll-margin-top: 90px; }
+
+/* Space for the floating nav, which is bottom-anchored on phones only. */
+main { padding-bottom: calc(var(--nav-clearance) + env(safe-area-inset-bottom, 0px)); }
+
 @media (min-width: 761px) {
-  /* Above this width the nav is a pill at the top, so nothing needs clearing. */
-  main {padding-bottom: 0;}
-}
-@media (max-width: 760px) {
-  html {scroll-padding-top: 84px; scroll-padding-bottom: calc(var(--nav-clearance) + env(safe-area-inset-bottom, 0px));}
+  main { padding-bottom: 0; }
 }
 
-/* Native-app behaviour -------------------------------------------------- */
-/* Kill the rubber-band and pull-to-refresh so a swipe cannot reload the app. */
-html {overscroll-behavior-y: none;}
-body {overscroll-behavior-y: none;}
-/* No grey flash on tap, and no 300ms double-tap-zoom delay on controls. */
-* {-webkit-tap-highlight-color: transparent;}
-button, a, select, [role="button"] {touch-action: manipulation;}
-/* Chrome does not want to be selected; text content still does. */
-.main-nav, .site-header, .font-card-actions, .font-card-bottom {-webkit-user-select: none; user-select: none;}
-input, textarea, .specimen, .preview-sample {-webkit-user-select: text; user-select: text;}
-/* Installed on a phone the viewport runs under the status bar, so the sticky
-   header has to clear it or the logo sits beneath the clock. */
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 84px;
+    scroll-padding-bottom: calc(var(--nav-clearance) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Native-app interaction polish */
+button, a, select, [role="button"] { touch-action: manipulation; }
+.main-nav, .site-header, .font-card-actions, .font-card-bottom { -webkit-user-select: none; user-select: none; }
+input, textarea, .specimen, .preview-sample { -webkit-user-select: text; user-select: text; }
+
 @media (display-mode: standalone) {
-  .site-header {padding-top: env(safe-area-inset-top, 0px);}
+  .site-header { padding-top: env(safe-area-inset-top, 0px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }

@@ -1,0 +1,94 @@
+/* layout/header.css
+   Site header, brand lockup, and header action bar.
+   Part of the Typace stylesheet split — see src/styles/index.css. */
+
+.site-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 82px;
+  padding: 0 2px;
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.brand-image {
+  display: block;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border: 2px solid var(--text);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--haldi);
+}
+
+.brand-word {
+  font-family: var(--display-font);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -.045em;
+  text-transform: none;
+}
+
+.brand-beta {
+  align-self: center;
+  padding: 3px 5px;
+  border: 2px solid var(--line);
+  border-radius: 3px;
+  background: var(--haldi);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  transform: rotate(4deg);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+@media (min-width: 761px) {
+  .site-header .header-actions { margin-left: 0; }
+}
+
+@media (max-width: 980px) {
+  .site-header { gap: 20px; }
+}
+
+@media (max-width: 900px) {
+  .site-header { flex-wrap: wrap; padding: 12px 0; gap: 12px 18px; }
+  .header-actions { margin-left: auto; }
+}
+
+@media (max-width: 760px) {
+  .site-header { min-height: 62px; padding-top: 4px; gap: 8px; border-bottom: 0; }
+  .brand { gap: 7px; }
+  .brand-image { width: 32px; height: 32px; }
+  .brand-word { font-size: 22px; }
+  .brand-beta { display: none; }
+  .header-actions { gap: 4px; margin-left: auto; }
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 16px 0 10px;
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(16px);
+  }
+}

@@ -3,6 +3,7 @@
    Part of the Typace stylesheet split — see src/styles/index.css. */
 
 :root {
+  --nav-clearance: 92px;
   --bg: #fbf5e9;
   --surface: #fffdf8;
   --surface-muted: #f3e7d4;

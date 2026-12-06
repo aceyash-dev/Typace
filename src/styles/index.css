@@ -4,7 +4,9 @@
 
 @import "./tokens.css";
 @import "./base.css";
-@import "./layout.css";
+@import "./layout/shell.css";
+@import "./layout/header.css";
+@import "./layout/footer.css";
 @import "./layout/navigation.css";
 @import "./components/controls.css";
 @import "./components/card.css";
@@ -20,6 +22,5 @@
 @import "./pages/account.css";
 @import "./pages/developers.css";
 @import "./utilities.css";
-@import "./components/cookie-layering-fix.css";
 @import "./layout/app-bar.css";
 @import "./components/shine-border.css";
