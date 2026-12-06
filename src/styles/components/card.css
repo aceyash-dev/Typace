@@ -175,3 +175,18 @@
 @media (prefers-reduced-motion: reduce) {
   .font-card::after {display: none;}
 }
+
+/* Specimen spacing: keep glyphs and the pangram inside the tile, with even padding. */
+.font-card .specimen-button {padding: 20px 18px; justify-content: center;}
+.font-card .specimen {padding-inline: 2px;}
+.font-card .specimen-caption {
+  max-width: 100%;
+  padding-inline: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .browse-page .font-card .specimen-button {min-height: 140px; padding: 18px 14px;}
+  .browse-page .font-card .specimen-caption {padding-inline: 6px;}
+}
