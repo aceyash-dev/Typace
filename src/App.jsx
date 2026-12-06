@@ -270,7 +270,12 @@ export default function App() {
       descriptionText = "Browse " + routeFormat.toUpperCase() + " fonts published by Typace, with ready-to-use CSS and downloads.";
       canonicalHref = "https://typace.ace-base.cc/formats/" + routeFormat;
     }
-    if (!title) return undefined;
+    if (!title) {
+      // Other routes (browse, developers, account, legal) canonicalize to themselves.
+      const path = window.location.pathname.replace(/\/+$/, "");
+      if (canonical) canonical.setAttribute("href", "https://typace.ace-base.cc" + (path || "/"));
+      return undefined;
+    }
     document.title = title;
     if (description) description.setAttribute("content", descriptionText);
     if (canonical) canonical.setAttribute("href", canonicalHref);
@@ -279,7 +284,7 @@ export default function App() {
       if (description) description.setAttribute("content", previousDescription);
       if (canonical) canonical.setAttribute("href", previousCanonical);
     };
-  }, [selectedFont, isBrowse, routeFormat]);
+  }, [selectedFont, isBrowse, routeFormat, window.location.pathname]);
 
   async function handleCopy(font, language = "css") {
     try {
