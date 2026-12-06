@@ -84,8 +84,8 @@
   --shadow-browse-toolbar-mobile: 0 8px 24px color-mix(in srgb, var(--text) 9%, transparent);
   --shadow-browse-card: 0 5px 18px color-mix(in srgb, var(--text) 5.5%, transparent);
   --shadow-browse-card-hover: 0 8px 24px color-mix(in srgb, var(--text) 9%, transparent);
-  --browse-toolbar-sticky-top: 91px;
-  --browse-toolbar-sticky-top-mobile: 68px;
+  --browse-toolbar-sticky-top: 12px;
+  --browse-toolbar-sticky-top-mobile: 8px;
   --frosted-page-surface: color-mix(in srgb, var(--bg) 94%, transparent);
   --frosted-toolbar-surface: color-mix(in srgb, var(--surface) 96%, transparent);
   --frosted-blur: 18px;
