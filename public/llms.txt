@@ -1,0 +1,27 @@
+# Typace
+
+> Typace is a font library with a little more character. Preview typefaces, copy ready-to-use CSS (@font-face, @import, or a <link> tag), and download the original font files.
+
+## Main pages
+
+- [Browse the font library](https://typace.ace-base.cc/browse): search and filter the full catalog
+- [Developer API](https://typace.ace-base.cc/developers): API reference, font catalog JSON, and OpenAPI schema
+- [OpenAPI schema](https://typace.ace-base.cc/developers): machine-readable endpoint definitions
+
+## Formats
+
+- [WOFF2 fonts](https://typace.ace-base.cc/formats/woff2)
+- [WOFF fonts](https://typace.ace-base.cc/formats/woff)
+- [TTF fonts](https://typace.ace-base.cc/formats/ttf)
+- [OTF fonts](https://typace.ace-base.cc/formats/otf)
+
+## Policies
+
+- [Privacy](https://typace.ace-base.cc/privacy)
+- [Terms](https://typace.ace-base.cc/terms)
+- [Cookie policy](https://typace.ace-base.cc/cookies)
+- [Security](https://typace.ace-base.cc/security)
+
+## Sitemap
+
+- [Sitemap](https://typace.ace-base.cc/sitemap.xml)
