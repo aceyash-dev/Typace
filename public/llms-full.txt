@@ -1,7 +1,5 @@
 # Typace API Reference
 
-# Typace API Reference
-
 Typace provides a public API for discovering published font assets, searching the catalog, retrieving a single font record, generating CSS, and inspecting the deployed source revision.
 
 **Base URL:** `https://typace.ace-base.cc`
