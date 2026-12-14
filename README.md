@@ -1,5 +1,7 @@
 # Typace
 
+[![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/aceyash-dev/Typace?utm_source=badge)
+
 Typace is a font library and font delivery service by [The Ace Base](https://ace-base.cc/).
 
 ## Website and documentation
@@ -28,8 +30,13 @@ Requires Node.js 24.x (matches the Vercel runtime).
 - npm run dev
 - npm run build
 - npm test
+- npm run bench
 
 The React/Vite production build is written to dist. The public font files in fonts/ are served as static assets and are not bundled or rewritten by the UI build. Grandstander and the existing Hugeicons icon font are retained. The home page presents six representative specimens; `/browse` contains the full searchable catalogue. Optional Google Tag Manager analytics are loaded only after explicit consent through the cookie preference UI.
+
+## Benchmarks
+
+`npm run bench` runs the Vitest benchmarks in `bench/`: the `/api/fonts`, `/api/search` and font page handlers, the MCP tools, the browse filter, and sfnt parsing, all against the real `fonts/` catalogue. The `CodSpeed` workflow runs them in CPU simulation on every pull request and push to `main`, and [CodSpeed](https://app.codspeed.io/aceyash-dev/Typace) reports any change in performance on the pull request. The per-IP rate limiter is mocked in the handler benchmarks, and the clock is frozen so the 30-second catalogue cache never rescans the disk during a measurement.
 
 ## Stylesheet layout
 
