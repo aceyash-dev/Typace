@@ -108,3 +108,7 @@ All API endpoints are public and support GET, HEAD, and OPTIONS. JSON errors inc
 Font records carry `createdAt` and `updatedAt` from `fonts/manifest.json`, which is generated from git history by `scripts/font-manifest.mjs` and refreshed by the `font-manifest` workflow whenever `fonts/` changes. A font is flagged `isNew` for 14 days after its add date (`TYPACE_NEW_WINDOW_DAYS`), so the badge decays on its own.
 
 Verify the license attached to each font before commercial use, embedding, redistribution, modification, or bundling.
+
+## Licensing
+
+The Typace application code is open source under the [MIT License](LICENSE). That licence covers the software only. The font files in `fonts/` are not distributed under an open-source licence: each font keeps its own licence, copyright and attribution requirements, and the MIT licence does not grant any rights to them. Do not assume a font may be freely redistributed or used commercially; verify the licence attached to each font before commercial use, embedding, redistribution, modification, or bundling.

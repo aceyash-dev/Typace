@@ -75,7 +75,7 @@ export default async function handler(req, res) {
             [`Can I download ${font.name}?`,
              `Yes. Download the original ${type} file directly, or copy the generated @font-face CSS to load it over HTTPS without self-hosting.`],
             [`Is ${font.name} free to use?`,
-             `Typace delivers the file but does not change its license. Check the license attached to this typeface before embedding, modifying, redistributing, or bundling it.`]
+             `Not necessarily. Typace delivers the file but does not change its license, and the font files are not distributed under an open-source licence. Check the license and attribution requirements attached to this typeface before embedding, modifying, redistributing, or bundling it.`]
         ];
 
         const facts = [["Format", type], ["CSS format", font.format]];

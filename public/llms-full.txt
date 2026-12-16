@@ -168,9 +168,9 @@ Example response:
 }
 ```
 
-The SHA and message identify the revision. `date` is an ISO 8601 timestamp or `null` if a reliable timestamp cannot be resolved. `source` is `deployment` or `github`. The response intentionally omits repository URLs because the source repository is private. A client can calculate relative time from `date`, while keeping the absolute timestamp available as a tooltip or accessible label.
+The SHA and message identify the revision. `date` is an ISO 8601 timestamp or `null` if a reliable timestamp cannot be resolved. `source` is `deployment` or `github`. The response intentionally omits repository URLs. A client can calculate relative time from `date`, while keeping the absolute timestamp available as a tooltip or accessible label.
 
-Because the Typace repository is private, the deployment needs a server-side `GITHUB_TOKEN` or `GITHUB_PAT` with read-only repository access to retrieve commit dates when the Vercel deployment does not supply a valid `VERCEL_GIT_COMMIT_AUTHOR_DATE`. Preview and production environments must each have the required variable configured. Never expose that token to browser code. If timestamp lookup is unavailable, `date` correctly remains `null` and the About UI must not invent relative timing. The endpoint caches successful results briefly and does not return credentials.
+When the Vercel deployment does not supply a valid `VERCEL_GIT_COMMIT_AUTHOR_DATE`, the deployment looks up commit dates from GitHub and can use an optional server-side `GITHUB_TOKEN` or `GITHUB_PAT` with read-only repository access. Never expose that token to browser code. If timestamp lookup is unavailable, `date` correctly remains `null` and the About UI must not invent relative timing. The endpoint caches successful results briefly and does not return credentials.
 
 ## MCP endpoint
 
@@ -208,7 +208,7 @@ Use this document for client generation and schema-aware integrations. If this h
 
 ## Licensing
 
-Typace is font delivery infrastructure; it does not make every font's licensing terms identical. Verify the license attached to each typeface before embedding, redistributing, modifying, or bundling it in an application.
+The Typace application code is open source under the MIT license. That license covers the software only; the font files are not distributed under an open-source license. Typace is font delivery infrastructure; it does not make every font's licensing terms identical, and each font keeps its own license and attribution requirements. Verify the license attached to each typeface before embedding, redistributing, modifying, or bundling it in an application.
 
 ## Related resources
 

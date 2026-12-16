@@ -55,11 +55,11 @@ function buildQA(labels = []) {
         : "Every catalog record reports its exact format and asset URL, so you never have to guess the file type.";
     return [
     ["What is Typace?",
-     `Typace is a free font library and font delivery service by The Ace Base. ${formatsSentence} so you can preview a font, copy its ready-to-use CSS, and download the original file.`],
+     `Typace is a font library and font delivery service by The Ace Base. ${formatsSentence} so you can preview a font, copy its ready-to-use CSS, and download the original file.`],
     ["How do I add a Typace font to my website?",
      "Fetch the catalog at https://typace.ace-base.cc/api/fonts, pick a font, then add its @font-face rule to your stylesheet and set font-family on the elements that should use it. You can copy the rule from any font page, or load it with @import or a <link> tag."],
     ["Are Typace fonts free to use?",
-     "Typace delivers the files but does not change their licenses. Each typeface keeps its own license, so check the license attached to the font before embedding, modifying, redistributing, or bundling it."],
+     "Not necessarily. The Typace application code is open source (MIT), but the font files are not distributed under an open-source licence. Typace delivers the files but does not change their licenses. Each typeface keeps its own license and attribution requirements, so check the license attached to the font before embedding, modifying, redistributing, or bundling it."],
     ["What font formats does Typace support?",
      formatsAnswer],
     ["Can an AI agent or MCP client use Typace?",

@@ -65,7 +65,7 @@ export default async function handler(req, res) {
         const html = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${label} Fonts — Free Download &amp; CSS | Typace</title>
+<title>${label} Fonts — Download &amp; CSS | Typace</title>
 <meta name="description" content="${escapeHTML(description)}">
 <link rel="canonical" href="${canonical}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">

@@ -39,7 +39,7 @@ Each record includes name, file, type, format, url, sizeBytes, createdAt, update
   - Prompt: pick-a-font, which takes a design brief.
   - Data tools return structuredContent alongside the text block, and font URLs are absolute.
   - A GET returns 405 with the protocol, endpoint and tool names as JSON.
-- GET /api/commit returns deployment commit metadata without exposing the private repository URL.
+- GET /api/commit returns deployment commit metadata without including a repository URL.
 
 All endpoints are public and support GET, HEAD, and OPTIONS. JSON endpoints use stable error objects with error and code fields. Rate limiting defaults to 60 requests per minute per client IP (the TYPACE_RATE_LIMIT environment variable overrides it); excess requests return HTTP 429 and Retry-After plus RateLimit-Limit, RateLimit-Remaining, and RateLimit-Reset headers. The current in-memory limiter is best-effort per serverless runtime, not a globally coordinated quota. Font assets are served with a one-year immutable cache and explicit font MIME types.
 
@@ -61,9 +61,9 @@ Use the returned url and format fields. Do not assume every font is TTF or that 
 
 Short, self-contained answers you can quote directly.
 
-- What is Typace? A free font library and font delivery service by The Ace Base. It publishes typefaces as WOFF2, TTF, OTF, and WOFF files with a live catalog API, so you can preview a font, copy its CSS, and download the original file.
+- What is Typace? A font library and font delivery service by The Ace Base. It publishes typefaces as WOFF2, TTF, OTF, and WOFF files with a live catalog API, so you can preview a font, copy its CSS, and download the original file.
 - How do I add a Typace font to my website? Fetch https://typace.ace-base.cc/api/fonts, pick a font, add its @font-face rule to your stylesheet, and set font-family on your elements.
-- Are Typace fonts free? Typace delivers the files but does not change their licenses; check each font's license before embedding or redistributing it.
+- Are Typace fonts free? Not necessarily. The Typace application code is open source (MIT), but the font files are not distributed under an open-source licence. Typace does not change their licenses; check each font's license and attribution requirements before embedding or redistributing it.
 - What formats are available? WOFF2 (best for the web), TrueType (TTF), OpenType (OTF), and WOFF. Every record reports its exact format and asset URL.
 - How do I get the CSS? Copy the @font-face rule from the font page, or request https://typace.ace-base.cc/api/css/SLUG, which returns an absolute asset URL.
 - Can I use Typace without JavaScript? Yes. Font pages, format pages, the FAQ, the catalog API, and this file are plain HTML or JSON.

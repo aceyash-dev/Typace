@@ -14,7 +14,7 @@ Canonical origin: https://typace.ace-base.cc/
 7. Respect HTTP status codes and Retry-After. Do not retry 429 responses in a tight loop.
 8. Never claim font licensing, designer, foundry, glyph coverage, variable axes, weight, or style unless verified by a reliable source.
 9. Keep font assets intact. Use the exact url and format values supplied by the live catalog.
-10. Do not expose private repository details or infer unpublished commit URLs.
+10. Do not infer repository details or commit URLs that the API does not return.
 
 ## Endpoints
 
@@ -40,7 +40,7 @@ Returns text/css containing an @font-face declaration for the requested publishe
 
 ### GET /api/commit
 
-Returns sha, shortSha, message, date, and source. Private repository URLs are intentionally omitted.
+Returns sha, shortSha, message, date, and source. Repository URLs are intentionally omitted.
 
 ### POST /api/mcp
 
@@ -109,4 +109,4 @@ Each /font/{slug} page answers the common questions directly: how to use the fon
 
 ## Font data integrity and licensing
 
-The catalog is the source of truth for current files. The existence of a file does not imply a specific license. Check the license attached to the individual font before commercial use, embedding, redistribution, modification, or bundling. Unknown metadata must remain unknown rather than being guessed.
+The Typace application code is open source under the MIT license, which covers the software only. The font files are not distributed under an open-source license and each keeps its own license and attribution requirements. The catalog is the source of truth for current files. The existence of a file does not imply a specific license. Check the license attached to the individual font before commercial use, embedding, redistribution, modification, or bundling. Unknown metadata must remain unknown rather than being guessed.
