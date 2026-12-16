@@ -289,7 +289,7 @@ export default async function handler(req, res) {
                     tags: ["Catalog"],
                     operationId: "getCurrentCommit",
                     summary: "Get current deployment commit metadata",
-                    description: "Returns the deployed commit identifier, message, timestamp, and metadata source. Repository URLs are intentionally omitted because the source repository is private.",
+                    description: "Returns the deployed commit identifier, message, timestamp, and metadata source. Repository URLs are intentionally omitted.",
                     responses: {
                         "200": {
                             description: "Current or latest source commit metadata",
