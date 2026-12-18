@@ -338,7 +338,7 @@ test("React landing focuses on the font catalog and uses the existing brand asse
     assert.ok(footer.includes("/llms.txt"), "missing UI contract: /llms.txt");
     assert.ok(!app.includes("Revamp in Progress"), "revamp banner must stay removed");
     assert.ok(!app.includes("SCROLL TO EXPLORE"), "generic exploration copy must stay removed");
-    assert.match(styles, /font-family: "Grandstander", cursive/);
+    assert.match(styles, /--display-font: "Grandstander", cursive/);
     assert.match(styles, /--peacock: #ed7418/);
     assert.match(html, /\/grandstander\.css/);
     assert.match(actions, /download-button/);
