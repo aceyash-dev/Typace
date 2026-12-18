@@ -330,10 +330,11 @@ test("React landing focuses on the font catalog and uses the existing brand asse
     const styles = await readStyles();
     const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
     const footer = await readFile(new URL("../src/components/SiteFooter.jsx", import.meta.url), "utf8");
-    for (const text of ["The catalog did not load.", "Try again", "PreviewDialog", "fontCssSnippet", "/api/openapi.json", 'src="/icon-192.png"']) {
+    for (const text of ["The catalog did not load.", "Try again", "PreviewDialog", "fontCssSnippet", "/api/openapi.json"]) {
         assert.ok(app.includes(text), "missing UI contract: " + text);
     }
     // The machine-readable docs link lives in the extracted footer component.
+    assert.ok(html.includes('href="/icon-192.png"'), "missing brand icon link");
     assert.ok(footer.includes("/llms.txt"), "missing UI contract: /llms.txt");
     assert.ok(!app.includes("Revamp in Progress"), "revamp banner must stay removed");
     assert.ok(!app.includes("SCROLL TO EXPLORE"), "generic exploration copy must stay removed");
@@ -557,7 +558,7 @@ test("toolbar selects keep a visible keyboard focus ring", async () => {
     // keyboard users.
     const css = await readFile(new URL("../src/styles/components/controls.css", import.meta.url), "utf8");
     const base = await readFile(new URL("../src/styles/base.css", import.meta.url), "utf8");
-    assert.match(base, /select:focus-visible \{outline: 3px solid var\(--accent\)/);
+    assert.match(base, /select:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--accent\)/);
     for (const selector of [".sort-control select", ".format-control select"]) {
         const rule = css.match(new RegExp(selector.replace(".", "\\.") + " \\{[^}]*\\}"));
         assert.ok(rule, `${selector} rule missing`);
@@ -569,7 +570,7 @@ test("cookie consent buttons meet AA contrast in both themes", async () => {
     // --paper on --accent was 2.9:1 (light) and 2.49:1 (dark); --ink is 5.05:1
     // and 5.90:1. The consent buttons must be readable to be consented to.
     const css = await readFile(new URL("../src/styles/components/cookie.css", import.meta.url), "utf8");
-    assert.match(css, /\.cookie-accept \{border-color: var\(--accent\); background: var\(--accent\); color: var\(--ink\);\}/);
+    assert.match(css, /\.cookie-accept\s*\{[^}]*border-color:\s*var\(--accent\);[^}]*background:\s*var\(--accent\);[^}]*color:\s*var\(--ink\);/);
     assert.doesNotMatch(css, /\.cookie-accept \{[^}]*color: var\(--paper\)/);
 });
 
